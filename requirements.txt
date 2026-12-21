@@ -1,0 +1,37 @@
+# RAG Chatbot — Python Dependencies
+# ─────────────────────────────────────────────────────────────────────────────
+# Install everything with:
+#   pip install -r requirements.txt
+#
+# Versions are pinned with >= to allow patch updates while staying stable.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── User Interface ─────────────────────────────────────────────────────────────
+streamlit>=1.35.0
+
+# ── LangChain — text splitting only (no heavy LLM dependencies) ────────────────
+langchain-text-splitters>=0.2.0
+
+# ── PDF Reading ────────────────────────────────────────────────────────────────
+PyMuPDF>=1.24.0
+
+# ── Local Embeddings (runs on CPU, no API key needed) ─────────────────────────
+sentence-transformers>=3.0.0
+
+# ── Vector Database ────────────────────────────────────────────────────────────
+faiss-cpu>=1.8.0
+
+# ── Gemini Language Model API (new SDK — replaces google-generativeai) ────────
+google-genai>=1.0.0
+
+# ── Environment Variable Management ───────────────────────────────────────────
+python-dotenv>=1.0.0
+
+# ── Numerical Computing ────────────────────────────────────────────────────────
+numpy>=1.26.0
+
+# ── Sample PDF Generator (used only to create test documents) ─────────────────
+reportlab>=4.2.0
+
+# ── Testing ────────────────────────────────────────────────────────────────────
+pytest>=8.0.0
