@@ -19,12 +19,29 @@ from dotenv import load_dotenv
 # Load environment variables from the .env file in the project root
 load_dotenv()
 
+
+def _get_setting(name: str, default: str = "") -> str:
+    """Read a setting from environment variables, falling back to Streamlit secrets."""
+    value = os.getenv(name)
+    if value:
+        return value
+    try:
+        import streamlit as st
+
+        secret = st.secrets.get(name)
+        if secret:
+            return str(secret)
+    except Exception:
+        pass
+    return default
+
+
 # ── Language Model (Gemini) ────────────────────────────────────────────────────
 # Get your free API key at https://aistudio.google.com/app/apikey
-GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "")
+GEMINI_API_KEY: str = _get_setting("GEMINI_API_KEY", "")
 
 # gemini-2.5-flash is fast, accurate, and supported by current Gemini API
-GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL: str = _get_setting("GEMINI_MODEL", "gemini-2.5-flash")
 
 # ── Embedding Model ─────────────────────────────────────────────────────────────
 # Runs locally on your CPU — no API key required.

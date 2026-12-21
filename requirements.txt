@@ -6,6 +6,9 @@
 # Versions are pinned with >= to allow patch updates while staying stable.
 # ─────────────────────────────────────────────────────────────────────────────
 
+# ── PyTorch CPU-only index (keeps cloud deploys small & fast) ──────────────────
+--extra-index-url https://download.pytorch.org/whl/cpu
+
 # ── User Interface ─────────────────────────────────────────────────────────────
 streamlit>=1.35.0
 
@@ -16,6 +19,7 @@ langchain-text-splitters>=0.2.0
 PyMuPDF>=1.24.0
 
 # ── Local Embeddings (runs on CPU, no API key needed) ─────────────────────────
+torch
 sentence-transformers>=3.0.0
 
 # ── Vector Database ────────────────────────────────────────────────────────────
